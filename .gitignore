@@ -1,0 +1,12 @@
+# Lokalne postavke i datoteke operacijskog sustava
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lokalne varijable i zapisnici
+.env
+.env.local
+*.log
+
+# Instalirane ovisnosti
+node_modules/

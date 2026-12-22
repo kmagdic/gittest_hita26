@@ -1,6 +1,87 @@
-<html>
-
-
-<h1> Dobrodosao svijete - sretan ti <u>Bozic</u> </h1>
-
-</html>
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git vodič • HITA</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="webstorm.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="4" transform="rotate(45 20 20)" fill="#f45330"/><path d="M12 7l15 15M18 13v15" stroke="white" stroke-width="3"/><g fill="white"><circle cx="18" cy="13" r="3.3"/><circle cx="27" cy="22" r="3.3"/><circle cx="18" cy="28" r="3.3"/></g></svg>Git vodič <small>HITA</small></div>
+<div class="shellPicker"></div>
+<button id="reference" aria-label="Šalabahter">Šalabahter</button>
+<div class="progress"><div>Napredak <b id="percent"></b></div><progress aria-label="Napredak" max="20" value="0"></progress></div>
+</div></header>
+<main class="wrap">
+<details class="shellIntro">
+ <summary>PowerShell ili Bash – što odabrati?</summary>
+ <div>
+  <p>Terminal je prozor u koji upisuješ naredbe. PowerShell i Bash su programi koji ih čitaju i izvršavaju. Takav program zove se <strong>ljuska</strong> (engl. <em>shell</em>).</p>
+  <ul>
+   <li><strong>PowerShell</strong> je čest izbor na Windowsima. Za popis datoteka i mapa u vodiču koristimo <code>dir</code>.</li>
+   <li><strong>Bash</strong> se često koristi na Linuxu, a na Windowsima ga možeš koristiti kroz Git Bash. Za isti popis upiši <code>ls</code> (malo L pa malo S).</li>
+  </ul>
+  <p>Ako tek krećeš na Windowsima, odaberi <strong>PowerShell</strong>. Ako u WebStormu koristiš Git Bash, odaberi <strong>Bash</strong>. Odabir gore mijenja samo primjere u vodiču. Git naredbe poput <code>git status</code> iste su u oba programa.</p>
+ </div>
+</details>
+<nav aria-label="Moduli"></nav>
+<section id="hero"><div id="intro"></div><img src="folder.svg" alt=""></section>
+<div class="layout">
+<aside><div class="row"><h2>Misije</h2><span id="count"></span></div><div id="list"></div><div id="badges"></div></aside>
+<article></article>
+</div>
+</main>
+<dialog><div class="row"><h2>Šalabahter</h2><button aria-label="Zatvori" onclick="this.closest('dialog').close()">✕</button></div><div class="shellPicker"></div><div id="commands"></div></dialog>
+<dialog id="gitMovie" aria-labelledby="movieTitle">
+ <div class="row"><h2 id="movieTitle">Put datoteke index.html</h2><button id="closeMovie" aria-label="Zatvori vježbu">✕</button></div>
+ <div class="demoLayout">
+  <div class="diagram">
+   <img src="git-diagram.png" alt="Radna mapa i lokalni repozitorij na računalu. Iznad njih je udaljeni repozitorij u oblaku." width="330" height="513">
+   <span class="fileTag work">index.html</span>
+   <span class="fileTag local" hidden>index.html</span>
+   <span class="fileTag remote" hidden>index.html</span>
+   <span class="fileTag flying" aria-hidden="true" hidden>index.html</span>
+   <button id="diagramCommit" aria-label="Commit na slici"></button>
+   <button id="diagramPush" aria-label="Push na slici"></button>
+  </div>
+  <div class="demoGuide">
+   <div aria-live="polite">
+    <div class="label" id="demoCount"></div>
+    <h3 id="demoHeading"></h3>
+    <p id="demoInfo"></p>
+   </div>
+   <button class="primary" id="demoAction"></button>
+   <div class="demoLog">
+    <div id="demoShell">Simulacija<div class="shellPicker"></div></div>
+    <pre id="demoOutput"></pre>
+   </div>
+   <p class="demoNote">Terminal prikazuje što se događa u pozadini. Ne moraš ništa upisivati.</p>
+   <button id="again">Ispočetka</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="ignoreLesson" aria-labelledby="ignoreTitle">
+ <div class="row"><h2 id="ignoreTitle">Čemu služi .gitignore?</h2><button aria-label="Zatvori vježbu" onclick="this.closest('dialog').close()">✕</button></div>
+ <p>U mapi projekta uz stranicu možeš imati i osobne postavke WebStorma ili zapisnike rada programa. U datoteci <code>.gitignore</code> navodiš što Git treba preskočiti među datotekama koje još ne prati.</p>
+ <strong>Isprobaj na projektu portfolio</strong>
+ <p>Odaberi pravila tako da Git preskoči postavke i zapisnike, a zadrži stranicu. Ponovni klik uklanja pravilo.</p>
+ <div id="ignoreRules">
+  <button aria-pressed="false">.idea/</button>
+  <button aria-pressed="false">index.html</button>
+  <button aria-pressed="false">*.log</button>
+ </div>
+ <div class="ignorePreview">
+  <div><strong>.gitignore</strong><pre id="ignoreFile"></pre></div>
+  <div><strong>git status -uall</strong><pre id="ignoreStatus"></pre></div>
+ </div>
+ <p role="status" id="ignoreHint"></p>
+ <details><summary>Kako to napraviti u WebStormu?</summary>
+  <p>U prozoru Project klikni desnom tipkom na mapu portfolio. Odaberi New → File i upiši <code>.gitignore</code> bez nastavka .txt. Ako datoteka već postoji, otvori je.</p>
+  <p>Upiši svako pravilo u zaseban redak. Spremi datoteku i provjeri rezultat naredbom <code>git status</code>. Dodaj i samu datoteku s <code>git add .gitignore</code> pa je uključi u commit kako bi pravila vrijedila za cijeli tim.</p>
+ </details>
+ <p>Datoteke ostaju na računalu. Ako Git već prati datoteku, novo pravilo neće zaustaviti praćenje ni izbrisati stare verzije.</p>
+</dialog>
+</body></html>
