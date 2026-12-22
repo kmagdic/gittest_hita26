@@ -16,17 +16,19 @@
 <div class="progress"><div>Napredak <b id="percent"></b></div><progress aria-label="Napredak" max="20" value="0"></progress></div>
 </div></header>
 <main class="wrap">
-<details class="shellIntro">
- <summary>PowerShell ili Bash – što odabrati?</summary>
+<button id="shellHelp" aria-haspopup="dialog" aria-controls="shellIntro">PowerShell ili Bash – što odabrati?</button>
+<dialog id="shellIntro" aria-labelledby="shellTitle">
+ <div class="row"><h2 id="shellTitle">PowerShell ili Bash – što odabrati?</h2><button aria-label="Zatvori" onclick="this.closest('dialog').close()">✕</button></div>
  <div>
   <p>Terminal je prozor u koji upisuješ naredbe. PowerShell i Bash su programi koji ih čitaju i izvršavaju. Takav program zove se <strong>ljuska</strong> (engl. <em>shell</em>).</p>
   <ul>
    <li><strong>PowerShell</strong> je čest izbor na Windowsima. Za popis datoteka i mapa u vodiču koristimo <code>dir</code>.</li>
    <li><strong>Bash</strong> se često koristi na Linuxu, a na Windowsima ga možeš koristiti kroz Git Bash. Za isti popis upiši <code>ls</code> (malo L pa malo S).</li>
   </ul>
-  <p>Ako tek krećeš na Windowsima, odaberi <strong>PowerShell</strong>. Ako u WebStormu koristiš Git Bash, odaberi <strong>Bash</strong>. Odabir gore mijenja samo primjere u vodiču. Git naredbe poput <code>git status</code> iste su u oba programa.</p>
+  <p>Ako tek krećeš na Windowsima, odaberi <strong>PowerShell</strong>. Ako u WebStormu koristiš Git Bash, odaberi <strong>Bash</strong>. Odabir mijenja samo primjere u vodiču. Git naredbe poput <code>git status</code> iste su u oba programa.</p>
  </div>
-</details>
+ <div class="row"><div class="shellPicker"></div><button id="shellDone" onclick="this.closest('dialog').close()">Gotovo</button></div>
+</dialog>
 <nav aria-label="Moduli"></nav>
 <section id="hero"><div id="intro"></div><img src="folder.svg" alt=""></section>
 <div class="layout">
@@ -34,7 +36,7 @@
 <article></article>
 </div>
 </main>
-<dialog><div class="row"><h2>Šalabahter</h2><button aria-label="Zatvori" onclick="this.closest('dialog').close()">✕</button></div><div class="shellPicker"></div><div id="commands"></div></dialog>
+<dialog id="cheatsheet"><div class="row"><h2>Šalabahter</h2><button aria-label="Zatvori" onclick="this.closest('dialog').close()">✕</button></div><div class="shellPicker"></div><div id="commands"></div></dialog>
 <dialog id="gitMovie" aria-labelledby="movieTitle">
  <div class="row"><h2 id="movieTitle">Put datoteke index.html</h2><button id="closeMovie" aria-label="Zatvori vježbu">✕</button></div>
  <div class="demoLayout">

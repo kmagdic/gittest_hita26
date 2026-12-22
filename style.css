@@ -213,13 +213,17 @@ form:focus-within{box-shadow:inset 0 -3px #79e1af}
  #demoOutput{min-height:0}
 }
 header{position:sticky;top:0;z-index:5}
-.shellIntro{margin-top:12px;font-size:14px}
-.shellIntro summary{width:fit-content;margin-left:auto;cursor:pointer;color:#304da3;font-weight:600}
-.shellIntro summary:hover{text-decoration:underline}
-.shellIntro>div{max-width:760px;margin:10px 0 0 auto;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.shellIntro ul{padding-left:20px;margin:10px 0}
-.shellIntro li+li{margin-top:6px}
-.shellIntro+nav{margin-top:4px}
+#shellHelp{margin:12px 0 0 auto;font-size:14px;color:#304da3}
+#shellHelp:hover{text-decoration:underline}
+#shellIntro{width:min(580px,94%);font-size:15px}
+#shellIntro h2{font-size:20px;line-height:1.3}
+#shellIntro .row{gap:12px;margin:0 0 16px}
+#shellIntro .row:last-child{margin:18px 0 0;flex-wrap:wrap}
+#shellIntro .shellPicker{margin:0}
+#shellIntro ul{padding-left:20px;margin:14px 0}
+#shellIntro li+li{margin-top:8px}
+#shellDone{padding:9px 16px;color:white;background:#304da3;border-radius:8px}
+#shellIntro+nav{margin-top:4px}
 article{scroll-margin-top:96px}
 header .shellPicker,#demoShell .shellPicker{margin:0}
 #demoShell{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}

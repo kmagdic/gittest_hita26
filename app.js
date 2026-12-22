@@ -344,7 +344,8 @@ function render(n,scroll=false,guideState){
  if(scroll) $('article').scrollIntoView({block:'start'})
 }
 $('#reference').insertAdjacentHTML('afterbegin',icon('book',18))
-$('#reference').onclick=()=>$('dialog').showModal()
+$('#reference').onclick=()=>$('#cheatsheet').showModal()
+$('#shellHelp').onclick=()=>$('#shellIntro').showModal()
 function updateCommands(){
 $('#commands').innerHTML=[
  ['echo Bok','Ispiši pozdrav.'],[shell.list,'Prikaži sadržaj mape u programu '+shell.name+'.'],['pwd','Prikaži putanju trenutačne mape.'],['cd portfolio','Uđi u mapu portfolio.'],['cd ..','Vrati se jednu razinu gore.'],
